@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import styles from './Header.module.css';
 import { showExperimental } from '../../../utils/featureFlags';
 import { useTheme } from '@/hooks/useTheme';
+import { AuthChip } from './AuthChip';
 
 export const Header: React.FC = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -100,6 +101,7 @@ export const Header: React.FC = () => {
                     <Link href="/help" onClick={() => setMobileMenuOpen(false)}>
                         Help
                     </Link>
+                    <AuthChip />
                     <button
                         type="button"
                         onClick={cycle}

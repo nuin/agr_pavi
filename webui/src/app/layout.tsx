@@ -12,6 +12,7 @@ import { Ribbon } from './components/Ribbon/Ribbon';
 import { SkipLinks, LiveRegionProvider, KeyboardShortcuts } from './components/Accessibility';
 import { LayoutWrapper } from './components/LayoutWrapper';
 import { StaleBuildBanner } from './components/StaleBuildBanner';
+import { AuthSessionProvider } from './components/AuthSessionProvider';
 import { withBasePath } from '@/utils/basePath';
 import { NO_FLASH_SCRIPT } from '@/hooks/useTheme';
 
@@ -47,21 +48,23 @@ export default function RootLayout({
             <script dangerouslySetInnerHTML={{ __html: NO_FLASH_SCRIPT }} />
         </head>
         <body className={lato.className}>
-            <StaleBuildBanner />
-            <Ribbon />
-            <PrimeReactProvider>
-                <LiveRegionProvider>
-                    <link id="theme-link" rel="stylesheet" href={withBasePath('/themes/mdc-light-indigo/theme.css')} />
-                    <LayoutWrapper
-                        header={<Header />}
-                        footer={<Footer />}
-                        skipLinks={<SkipLinks />}
-                        keyboardShortcuts={<KeyboardShortcuts />}
-                    >
-                        {children}
-                    </LayoutWrapper>
-                </LiveRegionProvider>
-            </PrimeReactProvider>
+            <AuthSessionProvider>
+                <StaleBuildBanner />
+                <Ribbon />
+                <PrimeReactProvider>
+                    <LiveRegionProvider>
+                        <link id="theme-link" rel="stylesheet" href={withBasePath('/themes/mdc-light-indigo/theme.css')} />
+                        <LayoutWrapper
+                            header={<Header />}
+                            footer={<Footer />}
+                            skipLinks={<SkipLinks />}
+                            keyboardShortcuts={<KeyboardShortcuts />}
+                        >
+                            {children}
+                        </LayoutWrapper>
+                    </LiveRegionProvider>
+                </PrimeReactProvider>
+            </AuthSessionProvider>
         </body>
         </html>
     );
